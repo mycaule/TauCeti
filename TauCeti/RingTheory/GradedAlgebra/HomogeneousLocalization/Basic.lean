@@ -27,7 +27,8 @@ localization is.
 
 ## Main definitions
 
-* `HomogeneousLocalization.Away.mkLinearMap`: the linear numerator map for a fixed denominator.
+* `HomogeneousLocalization.Away.mkLinearMap_tauCeti`: the linear numerator map for a fixed
+  denominator.
 * `HomogeneousLocalization.Away.promoteNumerator`: raising a numerator to a larger power of the
   denominator.
 * `HomogeneousLocalization.Away.lift`: the ring homomorphism `A_{(f)} →+* R` induced by `φ`.
@@ -285,7 +286,7 @@ theorem awayMap_algebraMap {e : ι} {f g x : A} (hg : g ∈ 𝒜 e) (hx : x = f 
   simp only [algebraMap_eq_comp, RingHom.comp_apply, awayMap_fromZeroRingHom]
 
 /-- Fractions with a fixed homogeneous denominator depend linearly on the numerator. -/
-noncomputable def Away.mkLinearMap {f : A} {d : ι} (hf : f ∈ 𝒜 d) (n : ℕ) :
+noncomputable def Away.mkLinearMap_tauCeti {f : A} {d : ι} (hf : f ∈ 𝒜 d) (n : ℕ) :
     𝒜 (n • d) →ₗ[R] Away 𝒜 f where
   toFun a := Away.mk 𝒜 hf n a a.2
   map_add' a b := by
@@ -299,8 +300,8 @@ noncomputable def Away.mkLinearMap {f : A} {d : ι} (hf : f ∈ 𝒜 d) (n : ℕ
 
 /-- The linear numerator map forms the homogeneous fraction with the chosen denominator. -/
 @[simp]
-theorem Away.mkLinearMap_apply {f : A} {d : ι} (hf : f ∈ 𝒜 d) (n : ℕ)
-    (a : 𝒜 (n • d)) : Away.mkLinearMap (𝒜 := 𝒜) hf n a = Away.mk 𝒜 hf n a a.2 := (rfl)
+theorem Away.mkLinearMap_apply_tauCeti {f : A} {d : ι} (hf : f ∈ 𝒜 d) (n : ℕ)
+    (a : 𝒜 (n • d)) : Away.mkLinearMap_tauCeti (𝒜 := 𝒜) hf n a = Away.mk 𝒜 hf n a a.2 := (rfl)
 
 /-- Raise the denominator of a homogeneous fraction without changing the fraction. -/
 def Away.promoteNumerator {f : A} {d : ι} (hf : f ∈ 𝒜 d)
@@ -326,10 +327,10 @@ theorem Away.coe_promoteNumerator {f : A} {d : ι} (hf : f ∈ 𝒜 d)
 fraction. -/
 theorem Away.mkLinearMap_promoteNumerator {f : A} {d : ι} (hf : f ∈ 𝒜 d)
     (n N : ℕ) (hnN : n ≤ N) (a : 𝒜 (n • d)) :
-    Away.mkLinearMap hf N (Away.promoteNumerator hf n N hnN a) =
-      Away.mkLinearMap hf n a := by
+    Away.mkLinearMap_tauCeti hf N (Away.promoteNumerator hf n N hnN a) =
+      Away.mkLinearMap_tauCeti hf n a := by
   apply val_injective
-  simp only [Away.mkLinearMap_apply, Away.val_mk, Away.coe_promoteNumerator]
+  simp only [Away.mkLinearMap_apply_tauCeti, Away.val_mk, Away.coe_promoteNumerator]
   let b : Submonoid.powers f := ⟨f ^ n, ⟨n, rfl⟩⟩
   let c : Submonoid.powers f := ⟨f ^ (N - n), ⟨N - n, rfl⟩⟩
   have hbc : b * c = ⟨f ^ N, ⟨N, rfl⟩⟩ := by

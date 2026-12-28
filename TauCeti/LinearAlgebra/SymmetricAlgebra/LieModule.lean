@@ -196,7 +196,7 @@ theorem mem_lieInvariants_iff_mem_maxTrivSubmodule {p : S} :
 theorem ι_mem_lieInvariants_iff {m : M} :
     ι R M m ∈ lieInvariants R L M ↔ ∀ x : L, ⁅x, m⁆ = 0 := by
   simp only [mem_lieInvariants, lieModuleDerivation_ι,
-    map_eq_zero_iff _ (_root_.SymmetricAlgebra.ι_injective R M)]
+    map_eq_zero_iff _ (_root_.SymmetricAlgebra.ι_injective_tauCeti R M)]
 
 /-- A linear function on `M` is killed by the contragredient action, so that its generator is an
 invariant polynomial function on `M` of degree one, exactly when it vanishes on all brackets

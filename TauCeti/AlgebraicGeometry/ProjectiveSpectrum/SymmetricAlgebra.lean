@@ -160,7 +160,7 @@ theorem irrelevant_ne_bot [Nontrivial M] :
     rw [HomogeneousIdeal.mem_irrelevant_iff, GradedRing.proj_apply,
       DirectSum.decompose_of_mem_ne _ (ι_mem_homogeneousSubmodule R M m) one_ne_zero]
   rw [h, ← HomogeneousIdeal.mem_iff, HomogeneousIdeal.toIdeal_bot, Ideal.mem_bot] at hmem
-  exact hm (SymmetricAlgebra.ι_injective R M (hmem.trans (map_zero _).symm))
+  exact hm (SymmetricAlgebra.ι_injective_tauCeti R M (hmem.trans (map_zero _).symm))
 
 /-- The projective spectrum of the symmetric algebra of a nonzero free module over a domain is an
 integral scheme. -/

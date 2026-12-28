@@ -56,7 +56,7 @@ theorem ι_dvd_ι_iff {ℓ m : M} : ι R M ℓ ∣ ι R M m ↔ m ∈ R ∙ ℓ 
         ← GradedRing.projZeroRingHom_apply, projZeroRingHom_eq_algebraMap_comp_algebraMapInv,
         RingHom.comp_apply, RingHom.coe_coe]
     rw [Nat.add_zero, DirectSum.decompose_of_mem_same _ (ι_mem_homogeneousSubmodule R M m)] at h1
-    refine Submodule.mem_span_singleton.2 ⟨algebraMapInv q, ι_injective R M ?_⟩
+    refine Submodule.mem_span_singleton.2 ⟨algebraMapInv q, ι_injective_tauCeti R M ?_⟩
     rw [h1, map_smul, Algebra.smul_def, mul_comm]
   · obtain ⟨r, rfl⟩ := Submodule.mem_span_singleton.1 h
     exact ⟨algebraMap R _ r, by rw [map_smul, Algebra.smul_def, mul_comm]⟩

@@ -131,7 +131,7 @@ theorem exists_ne_zero_forall_mem_symmetricAlgebra_iff_of_isClosed [IsAlgClosed 
     exact hx.preimage (Proj.awayι _ _ hφ one_pos).continuous
   obtain ⟨ψ, rfl⟩ := PrimeSpectrum.exists_kernelPoint_eq_of_isClosed (k := k) y hy
   -- The point is given by the functional `c ↦ ψ (c / φ)` on linear coordinates.
-  let v : Module.Dual k N := ψ.toLinearMap ∘ₗ Away.mkLinearMap hφ 1 ∘ₗ
+  let v : Module.Dual k N := ψ.toLinearMap ∘ₗ Away.mkLinearMap_tauCeti hφ 1 ∘ₗ
     (SymmetricAlgebra.ι k N).codRestrict (homogeneousSubmodule k N (1 • 1))
       (fun c ↦ by simp)
   have key {n : ℕ} {a : SymmetricAlgebra k N} (ha : a ∈ homogeneousSubmodule k N n) :=

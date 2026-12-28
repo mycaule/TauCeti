@@ -89,7 +89,7 @@ noncomputable def primitiveEquiv : L ≃ₗ[R] Coalgebra.skewPrimitive R (1 : U)
     ((ι : L →ₗ⁅R⁆ U).toLinearMap.codRestrict _ fun x =>
       isPrimitiveElem_ι R L x)
     ⟨(LinearMap.injective_codRestrict_iff _).mpr fun x y h =>
-      SymmetricAlgebra.ι_injective R L <| pbwSymmetrizationMap_injective R L (by
+      SymmetricAlgebra.ι_injective_tauCeti R L <| pbwSymmetrizationMap_injective R L (by
         simpa only [pbwSymmetrizationMap_ι, LieHom.coe_toLinearMap] using h),
       fun p => by
         obtain ⟨x, hx⟩ :=

@@ -84,7 +84,8 @@ theorem ι_dvd_sub_map (hσ : ∀ m, m - σ m ∈ R ∙ ℓ) (p : SymmetricAlgeb
 algebra. -/
 theorem isLeftRegular_ι [IsDomain R] [Module.Free R M] (hℓ : ℓ ≠ 0) :
     IsLeftRegular (ι R M ℓ) :=
-  IsLeftCancelMulZero.mul_left_cancel_of_ne_zero <| (map_ne_zero_iff _ (ι_injective R M)).2 hℓ
+  IsLeftCancelMulZero.mul_left_cancel_of_ne_zero <|
+    (map_ne_zero_iff _ (ι_injective_tauCeti R M)).2 hℓ
 
 variable (σ ℓ) in
 /-- The **divided-difference operator** `p ↦ (p - σ p) / ℓ` on the symmetric algebra, for a linear

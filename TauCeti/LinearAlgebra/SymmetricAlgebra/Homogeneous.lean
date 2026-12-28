@@ -154,7 +154,8 @@ theorem algebraMap_homogeneousSubmoduleZeroEquiv_apply (x : homogeneousSubmodule
 /-- The degree-one homogeneous submodule of a symmetric algebra is the image of the module, which
 embeds injectively. -/
 noncomputable def homogeneousSubmoduleOneEquiv : homogeneousSubmodule R M 1 ≃ₗ[R] M :=
-  ((LinearEquiv.ofInjective (SymmetricAlgebra.ι R M) (SymmetricAlgebra.ι_injective R M)).trans
+  ((LinearEquiv.ofInjective (SymmetricAlgebra.ι R M)
+    (SymmetricAlgebra.ι_injective_tauCeti R M)).trans
     (LinearEquiv.ofEq _ _ (pow_one _).symm)).symm
 
 /-- The inverse of `homogeneousSubmoduleOneEquiv` sends an element of the module to its

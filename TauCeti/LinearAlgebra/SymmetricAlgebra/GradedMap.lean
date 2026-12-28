@@ -183,7 +183,7 @@ theorem existsUnique_map_eq_iff
     intro f' hf'
     apply LinearMap.ext
     intro m
-    apply ι_injective R N
+    apply ι_injective_tauCeti R N
     exact ((map_apply_ι R f' m).symm.trans (AlgHom.congr_fun hf' _)).trans (hf m).symm
 
 end SymmetricAlgebra

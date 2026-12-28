@@ -45,9 +45,9 @@ variable (S : Type*) [Semiring S] [Algebra R S]
 homogeneous fraction. -/
 private theorem Away.mkLinearMap_baseChange_promoteNumerator {f : A} {d : ι}
     (hf : f ∈ 𝒜 d) (n N : ℕ) (hnN : n ≤ N) (a : S ⊗[R] 𝒜 (n • d)) :
-    (Away.mkLinearMap hf N).baseChange S
+    (Away.mkLinearMap_tauCeti hf N).baseChange S
         ((Away.promoteNumerator hf n N hnN).baseChange S a) =
-      (Away.mkLinearMap hf n).baseChange S a := by
+      (Away.mkLinearMap_tauCeti hf n).baseChange S a := by
   induction a using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul s a =>
@@ -58,7 +58,7 @@ denominator. -/
 private theorem Away.exists_eq_mkLinearMap_baseChange {f : A} {d : ι} (hf : f ∈ 𝒜 d)
     (z : S ⊗[R] Away 𝒜 f) :
     ∃ (n : ℕ) (a : S ⊗[R] 𝒜 (n • d)),
-      (Away.mkLinearMap hf n).baseChange S a = z := by
+      (Away.mkLinearMap_tauCeti hf n).baseChange S a = z := by
   induction z using TensorProduct.inductionOn with
   | add x y hx hy =>
       obtain ⟨n, a, ha⟩ := hx
@@ -72,7 +72,7 @@ private theorem Away.exists_eq_mkLinearMap_baseChange {f : A} {d : ι} (hf : f �
   | tmul s x =>
       obtain ⟨n, a, ha, rfl⟩ := Away.mk_surjective 𝒜 hf x
       refine ⟨n, s ⊗ₜ[R] (⟨a, ha⟩ : 𝒜 (n • d)), ?_⟩
-      rw [LinearMap.baseChange_tmul, Away.mkLinearMap_apply]
+      rw [LinearMap.baseChange_tmul, Away.mkLinearMap_apply_tauCeti]
 
 end Semiring
 
@@ -120,7 +120,7 @@ theorem Away.baseChangeMap_algebraMap (r : R) :
     Away.baseChangeMap 𝒜 S f (algebraMap R (Away 𝒜 f) r) =
       algebraMap S _ (algebraMap R S r) := by
   apply val_injective
-  rw [Away.val_baseChangeMap, val_algebraMap, val_algebraMap,
+  rw [Away.val_baseChangeMap, val_algebraMap_tauCeti, val_algebraMap_tauCeti,
     ← IsScalarTower.algebraMap_apply R S]
   rw [← IsLocalization.Away.mapₐ_apply]
   exact (Localization.awayMapₐ
@@ -159,13 +159,13 @@ theorem Away.baseChangeHom_tmul_mk {d : ι} (hf : f ∈ 𝒜 d) (n : ℕ) (s : S
 fixed-denominator numerator after scalar extension. -/
 private theorem Away.baseChangeHom_mkLinearMap_baseChange {f : A} {d : ι} (hf : f ∈ 𝒜 d)
     (n : ℕ) (a : S ⊗[R] 𝒜 (n • d)) :
-    Away.baseChangeHom 𝒜 S f ((Away.mkLinearMap hf n).baseChange S a) =
-      Away.mkLinearMap (Submodule.tmul_mem_baseChange_of_mem 1 hf) n
+    Away.baseChangeHom 𝒜 S f ((Away.mkLinearMap_tauCeti hf n).baseChange S a) =
+      Away.mkLinearMap_tauCeti (Submodule.tmul_mem_baseChange_of_mem 1 hf) n
         ((𝒜 (n • d)).toBaseChange S a) := by
   induction a using TensorProduct.inductionOn with
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul s a =>
-      simp only [LinearMap.baseChange_tmul, Away.mkLinearMap_apply,
+      simp only [LinearMap.baseChange_tmul, Away.mkLinearMap_apply_tauCeti,
         Away.baseChangeHom_tmul_mk, Submodule.coe_toBaseChange_tmul]
 
 /-- Every homogeneous fraction after scalar extension comes from the scalar extension of
@@ -176,8 +176,8 @@ theorem Away.baseChangeHom_surjective {d : ι} (hf : f ∈ 𝒜 d) :
   have hf' := Submodule.tmul_mem_baseChange_of_mem (A := S) 1 hf
   obtain ⟨n, a, ha, rfl⟩ := Away.mk_surjective (fun i ↦ (𝒜 i).baseChange S) hf' z
   obtain ⟨x, hx⟩ := (𝒜 (n • d)).toBaseChange_surjective S ⟨a, ha⟩
-  refine ⟨(Away.mkLinearMap hf n).baseChange S x, ?_⟩
-  rw [Away.baseChangeHom_mkLinearMap_baseChange, hx, Away.mkLinearMap_apply]
+  refine ⟨(Away.mkLinearMap_tauCeti hf n).baseChange S x, ?_⟩
+  rw [Away.baseChangeHom_mkLinearMap_baseChange, hx, Away.mkLinearMap_apply_tauCeti]
 
 /-- Multiplication by an added denominator commutes with the inclusion of a base-changed
 homogeneous component into the scalar-extended algebra. -/
@@ -203,7 +203,7 @@ theorem Away.baseChangeHom_injective {d : ι} (hf : f ∈ 𝒜 d) :
   rw [← ha] at hmap
   rw [Away.baseChangeHom_mkLinearMap_baseChange] at hmap
   have hval := congrArg HomogeneousLocalization.val hmap
-  simp only [Away.mkLinearMap_apply, Away.val_mk, val_zero] at hval
+  simp only [Away.mkLinearMap_apply_tauCeti, Away.val_mk, val_zero] at hval
   rw [Localization.mk_eq_mk'] at hval
   obtain ⟨c, hc⟩ := (IsLocalization.mk'_eq_zero_iff _ _).mp hval
   obtain ⟨k, hk⟩ := c.property
@@ -219,8 +219,8 @@ theorem Away.baseChangeHom_injective {d : ι} (hf : f ∈ 𝒜 d) :
       exact hc
     simpa only [map_zero, Submodule.coe_zero] using hcoe
   calc
-    z = (Away.mkLinearMap hf n).baseChange S a := ha.symm
-    _ = (Away.mkLinearMap hf N).baseChange S a' :=
+    z = (Away.mkLinearMap_tauCeti hf n).baseChange S a := ha.symm
+    _ = (Away.mkLinearMap_tauCeti hf N).baseChange S a' :=
       (Away.mkLinearMap_baseChange_promoteNumerator 𝒜 S hf n N
         (Nat.le_add_right n k) a).symm
     _ = 0 := by rw [ha', map_zero]

@@ -93,7 +93,7 @@ original module, even when the pieces do not form a decomposition. -/
 @[simp]
 theorem ι_mem_totalDegreeSubmodule_iff {n : Γ} {x : M} :
     ι R M x ∈ totalDegreeSubmodule ℳ n ↔ x ∈ ℳ n := by
-  -- As in SymmetricAlgebra.ι_injective, use the same scalar action on both sides.
+  -- As in SymmetricAlgebra.ι_injective_tauCeti, use the same scalar action on both sides.
   let : Module Rᵐᵒᵖ M := Module.compHom _ ((RingHom.id R).fromOpposite mul_comm)
   have : IsCentralScalar R M := ⟨fun _ _ => rfl⟩
   let f := lift (TrivSqZeroExt.inrHom R M)

@@ -11,9 +11,9 @@ public import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
 # Generators of symmetric algebras
 
 The canonical map from a module over a commutative semiring into its symmetric algebra is
-injective, without a freeness assumption (`SymmetricAlgebra.ι_injective`). Its main application
-is that an abelian Lie algebra embeds in its universal enveloping algebra, which is its symmetric
-algebra (`TauCeti.UniversalEnvelopingAlgebra.ι_injective_of_isLieAbelian`).
+injective, without a freeness assumption (`SymmetricAlgebra.ι_injective_tauCeti`). Its main
+application is that an abelian Lie algebra embeds in its universal enveloping algebra, which is
+its symmetric algebra (`TauCeti.UniversalEnvelopingAlgebra.ι_injective_of_isLieAbelian`).
 
 The canonical generators generate the symmetric algebra (`SymmetricAlgebra.adjoin_range_ι`),
 and so do the images of any spanning family
@@ -42,7 +42,7 @@ variable {R M : Type*} [CommSemiring R] [AddCommMonoid M] [Module R M]
 variable (R M) in
 /-- The canonical map into the symmetric algebra is injective for every module over a
 commutative semiring. -/
-theorem ι_injective : Function.Injective (ι R M) := by
+theorem ι_injective_tauCeti : Function.Injective (ι R M) := by
   -- Adapted from Mathlib's `TensorAlgebra.ι_leftInverse`.
   let : Module Rᵐᵒᵖ M := Module.compHom _ ((RingHom.id R).fromOpposite mul_comm)
   have : IsCentralScalar R M := ⟨fun _ _ ↦ rfl⟩
