@@ -25,7 +25,7 @@ namespace RingHom.IsStableUnderBaseChange
 universe u
 
 /-- A property stable under base change passes from `f : A →+* B` to `A/I → B/IB`. -/
-theorem quotientMap
+theorem quotientMap_tauCeti
     {P : ∀ {A B : Type u} [CommRing A] [CommRing B], (A →+* B) → Prop}
     (hP : RingHom.IsStableUnderBaseChange P)
     {A B : Type u} [CommRing A] [CommRing B] (f : A →+* B) (I : Ideal A) (hf : P f) :

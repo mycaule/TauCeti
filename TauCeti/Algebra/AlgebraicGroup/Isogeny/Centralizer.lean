@@ -92,7 +92,7 @@ private theorem centralizerMap_of_map_eq
     ext a
     rfl
   have h := (RingHom.finite_isStableUnderBaseChange.and
-    RingHom.FaithfullyFlat.isStableUnderBaseChange).quotientMap (f.hom : H →+* K)
+    RingHom.FaithfullyFlat.isStableUnderBaseChange).quotientMap_tauCeti (f.hom : H →+* K)
       (centralizerHopfIdeal H (dualCotangentMap f.hom x)).toIdeal
       (hcoe ▸ ⟨hf.finite, hf.faithfullyFlat⟩)
   rw [HopfIdeal.map_toIdeal] at hI

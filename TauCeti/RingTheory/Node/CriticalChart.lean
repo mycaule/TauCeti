@@ -158,7 +158,8 @@ theorem exists_etale_quotient_nodeAlgebra_hom_of_critical {A W : Type u} [CommRi
   let : Algebra (W ⧸ Ideal.span {f}) (T ⧸ I) := ψ.toAlgebra
   refine ⟨A', inferInstance, inferInstance, inferInstance, T ⧸ I, inferInstance, inferInstance,
     RingHom.Etale.stableUnderComposition _ _
-      (RingHom.Etale.isStableUnderBaseChange.quotientMap _ _ (RingHom.etale_algebraMap.2 hWT))
+      (RingHom.Etale.isStableUnderBaseChange.quotientMap_tauCeti _ _
+        (RingHom.etale_algebraMap.2 hWT))
       (RingHom.Etale.of_bijective (Ideal.quotEquivOfEq hI).bijective),
     inferInstance, inferInstance, .of_algebraMap_eq fun r ↦ ?_, inferInstance,
     Q.map (Ideal.Quotient.mk I),
