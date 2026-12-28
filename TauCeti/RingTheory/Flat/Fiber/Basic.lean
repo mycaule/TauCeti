@@ -34,8 +34,8 @@ is needed: finite presentation makes `K` finitely generated, which is what Nakay
 uses.
 
 The global statement localizes at the maximal ideals `q` of `B`. The localization `B_q ⊗[B] M`
-is still flat over `R` (`Module.Flat.tensorProduct_of_flat`), and its fibre over the prime of `R`
-below `q` is a base change of the fibre of `M`.
+is still flat over `R` (`Module.Flat.tensorProduct_of_flat_tauCeti`), and its fibre over the prime
+of `R` below `q` is a base change of the fibre of `M`.
 
 ## Main results
 
@@ -123,7 +123,7 @@ theorem Flat.of_flat_fiber [Module.FinitePresentation B M] [Flat R M]
   refine flat_of_isLocalized_maximal (R := B) B M (fun q _ ↦ Localization.AtPrime q ⊗[B] M)
     (fun q _ ↦ TensorProduct.mk B (Localization.AtPrime q) M 1) fun q _ ↦ ?_
   set Bq := Localization.AtPrime q
-  have : Flat R (Bq ⊗[B] M) := Flat.tensorProduct_of_flat Bq
+  have : Flat R (Bq ⊗[B] M) := Flat.tensorProduct_of_flat_tauCeti Bq
   -- The fibre of `Bq ⊗[B] M` is the base change of the fibre of `M` along `F → F'`.
   set p := (maximalIdeal Bq).comap (algebraMap R Bq)
   let F := B ⊗[R] p.ResidueField

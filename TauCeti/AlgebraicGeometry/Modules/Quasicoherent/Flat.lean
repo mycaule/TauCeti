@@ -65,7 +65,7 @@ theorem flat_stalk_of_flat_sections [M.IsQuasicoherent] (hU : IsAffineOpen U)
   have := M.isScalarTower_base_section_moduleStalk R x
   have := hU.isLocalization_stalk x
   have := IsLocalization.flat (X.presheaf.stalk x) (hU.primeIdealOf x).asIdeal.primeCompl
-  have := Module.Flat.tensorProduct_of_flat (R := R) (B := Γ(X, U))
+  have := Module.Flat.tensorProduct_of_flat_tauCeti (R := R) (B := Γ(X, U))
     (M := Γ(M, U)) (X.presheaf.stalk x)
   exact Module.Flat.of_linearEquiv ((M.isBaseChange_germₗ x hU).equiv.restrictScalars R).symm
 
