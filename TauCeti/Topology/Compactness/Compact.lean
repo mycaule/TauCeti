@@ -49,7 +49,7 @@ protected theorem _root_.IsCompact.connectedComponentIn {K : Set X} (hK : IsComp
   by_cases hx : x ∈ K
   · have : CompactSpace K := isCompact_iff_compactSpace.1 hK
     rw [connectedComponentIn_eq_image hx]
-    exact isClosed_connectedComponent.isCompact.image continuous_subtype_val
+    exact isClosed_connectedComponent.isCompact.image continuous_subtypeVal
   · rw [connectedComponentIn_eq_empty hx]
     exact isCompact_empty
 
@@ -148,7 +148,7 @@ theorem _root_.IsCompact.prod_inter_setOf_eq {Y Z : Type*} [TopologicalSpace Y]
     (hf.comp continuousOn_fst fun _ hz ↦ (mem_prod.1 hz).1).domRestrict
   have hg' : Continuous fun z : s ×ˢ t ↦ g z.1.2 :=
     (hg.comp continuousOn_snd fun _ hz ↦ (mem_prod.1 hz).2).domRestrict
-  convert (isClosed_eq hf' hg').isCompact.image continuous_subtype_val using 1
+  convert (isClosed_eq hf' hg').isCompact.image continuous_subtypeVal using 1
   ext z
   exact ⟨fun hz ↦ ⟨⟨z, hz.1⟩, hz.2, rfl⟩, by rintro ⟨z, hz, rfl⟩; exact ⟨z.2, hz⟩⟩
 
