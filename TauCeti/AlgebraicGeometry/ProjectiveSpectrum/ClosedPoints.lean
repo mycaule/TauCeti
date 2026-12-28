@@ -64,7 +64,7 @@ theorem _root_.AlgHom.apply_awayMk_eq_lift {φ : N}
   | algebraMap r =>
     have : Away.mk _ hφ 0 (algebraMap k _ r) (by simp) = algebraMap k (Away _ _) r := by
       apply val_injective
-      rw [Away.val_mk, val_algebraMap,
+      rw [Away.val_mk, val_algebraMap_tauCeti,
         IsScalarTower.algebraMap_apply k (SymmetricAlgebra k N) (Localization.Away _) r,
         ← Localization.mk_one_eq_algebraMap]
       exact congrArg _ (Subtype.ext (pow_zero _))

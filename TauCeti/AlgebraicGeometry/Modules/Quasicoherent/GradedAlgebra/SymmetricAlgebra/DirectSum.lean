@@ -108,7 +108,7 @@ private lemma sectionsLift_restrict (φ : F ⟶ B.X) {U V : X.Opens} (f : V ⟶ 
           (PresheafOfModulesOfCommRing.map (R := X.presheaf) F.val f.op))) =
       (B.restrictSections f).comp (sectionsLift φ U : SymmetricAlgebra Γ(X, U)
         (PresheafOfModulesOfCommRing.obj (R := X.presheaf) F.val (op U)) →+* _) := by
-  refine SymmetricAlgebra.ringHom_ext (RingHom.ext fun r ↦ ?_) fun m ↦ ?_
+  refine SymmetricAlgebra.ringHom_ext_tauCeti (RingHom.ext fun r ↦ ?_) fun m ↦ ?_
   · simpa using (B.restrictSections_algebraMap f r).symm
   · simp only [RingHom.comp_apply, SymmetricAlgebra.mapₛₗ_ι]
     erw [sectionsLift_ι, sectionsLift_ι, CommMon.restrictSections_apply]

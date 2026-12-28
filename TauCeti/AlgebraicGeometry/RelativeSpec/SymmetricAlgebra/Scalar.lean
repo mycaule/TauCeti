@@ -110,7 +110,7 @@ theorem relativeSpecSymmetricAlgebraTildeIso_lift_comp_smul_appTop {T : Over (Sp
       (CommRingCat.ofHom (algebraMap R (SymmetricAlgebra R M)))) r
     exact (congrArg (s.left ≫ e.left).appTop hn).trans
       (ConcreteCategory.congr_hom hc ((Scheme.ΓSpecIso R).inv r))
-  apply SymmetricAlgebra.ringHom_ext
+  apply SymmetricAlgebra.ringHom_ext_tauCeti
   · ext r
     simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
       AlgHom.commutes, Polynomial.algebraMap_apply, Polynomial.coe_eval₂RingHom,

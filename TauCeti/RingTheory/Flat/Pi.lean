@@ -28,8 +28,8 @@ once**. Individually the factors may all fail to be faithfully flat.
 
 ## Main results
 
-* `Module.Flat.pi`: a finite product of flat modules is flat.
-* `Module.Flat.prod`: the product `N × P` of two flat modules is flat.
+* `Module.Flat.pi_tauCeti`: a finite product of flat modules is flat.
+* `Module.Flat.prod_tauCeti`: the product `N × P` of two flat modules is flat.
 * `Module.FaithfullyFlat.pi_of_exists_submodule_ne_top`: a finite product of flat modules is
   faithfully flat as soon as every maximal ideal stays proper in *some* factor.
 * `Module.FaithfullyFlat.pi_of_faithfullyFlat`: the special case of one distinguished faithfully
@@ -61,12 +61,13 @@ variable [CommSemiring R] [∀ i, AddCommMonoid (M i)] [∀ i, Module R (M i)]
 
 /-- **A finite product of flat modules is flat.** The finiteness is essential; see the module
 docstring. -/
-instance Flat.pi [Finite ι] [∀ i, Flat R (M i)] : Flat R (∀ i, M i) := by
+instance Flat.pi_tauCeti [Finite ι] [∀ i, Flat R (M i)] : Flat R (∀ i, M i) := by
   have := Fintype.ofFinite ι
   exact Flat.of_linearEquiv (DirectSum.linearEquivFunOnFintype R ι M).symm
 
 /-- The product of two flat modules is flat. -/
-instance Flat.prod {N P : Type*} [AddCommMonoid N] [Module R N] [AddCommMonoid P] [Module R P]
+instance Flat.prod_tauCeti {N P : Type*} [AddCommMonoid N] [Module R N] [AddCommMonoid P]
+    [Module R P]
     [Flat R N] [Flat R P] : Flat R (N × P) := by
   refine Flat.iff_lTensor_injectiveₛ.mpr fun Q _ _ Q' ↦ ?_
   have h : (TensorProduct.prodLeft R R N P Q).toLinearMap ∘ₗ Q'.subtype.lTensor (N × P) =

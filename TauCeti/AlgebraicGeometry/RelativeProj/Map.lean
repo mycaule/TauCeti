@@ -81,7 +81,7 @@ morphism `φ : B ⟶ A` of graded algebras, natural in the affine open `U`. -/
 def relativeProjFunctorMap :
     A.relativeProjFunctor ⟶ B.relativeProjFunctor where
   app U := Proj.map (CommMon.gradedSectionsGradedHom φ U.toOpens) (hφ U.toOpens U.2)
-  naturality _ _ _ := (Proj.map_comp _ _ _ _).symm.trans <| (Proj.map_congr
+  naturality _ _ _ := (Proj.map_comp _ _ _ _).symm.trans <| (Proj.map_congr_tauCeti
     (CommMon.gradedSectionsGradedHom_comp_restrictGradedSectionsGradedHom φ _).symm _ _).trans
       (Proj.map_comp _ _ _ _)
 
@@ -188,7 +188,8 @@ theorem relativeProjFunctorMap_id
           (CommMon.gradedSectionsGradedHom (𝟙 A) U)) :
     CommMon.relativeProjFunctorMap (𝟙 A) h = 𝟙 A.relativeProjFunctor := by
   ext U
-  exact (Proj.map_congr (CommMon.gradedSectionsGradedHom_id U.toOpens) _ _).trans Proj.map_id
+  exact (Proj.map_congr_tauCeti (CommMon.gradedSectionsGradedHom_id U.toOpens) _ _).trans
+    Proj.map_id
 
 /-- The morphisms of projective spectra induced by a composite of morphisms of graded algebras
 are the composites of the induced morphisms. -/
@@ -208,7 +209,7 @@ theorem relativeProjFunctorMap_comp (φ : C ⟶ B) (ψ : B ⟶ A)
     CommMon.relativeProjFunctorMap (φ ≫ ψ) hφψ =
       CommMon.relativeProjFunctorMap ψ hψ ≫ CommMon.relativeProjFunctorMap φ hφ := by
   ext U
-  exact (Proj.map_congr (CommMon.gradedSectionsGradedHom_comp φ ψ U.toOpens) _ _).trans
+  exact (Proj.map_congr_tauCeti (CommMon.gradedSectionsGradedHom_comp φ ψ U.toOpens) _ _).trans
     (Proj.map_comp _ _ _ _)
 
 /-- **The identity of a graded algebra induces the identity of its relative `Proj`.** -/

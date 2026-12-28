@@ -83,7 +83,7 @@ theorem symmetricAlgebraMapIso_inv (e : M ≃ₗ[R] N) :
 theorem symmetricAlgebraMapIso_hom_toSpecZero (e : M ≃ₗ[R] M) :
     (symmetricAlgebraMapIso R e).hom ≫ toSpecZero (homogeneousSubmodule R M) =
       toSpecZero (homogeneousSubmodule R M) := by
-  rw [symmetricAlgebraMapIso_hom, map_toSpecZero]
+  rw [symmetricAlgebraMapIso_hom, map_toSpecZero_tauCeti]
   simp
 
 /-- The projective isomorphism induced by a linear equivalence lies over the coefficient ring:

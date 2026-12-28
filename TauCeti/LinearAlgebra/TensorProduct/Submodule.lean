@@ -208,7 +208,7 @@ variable [Algebra R A] [Algebra R B]
 
 /-- Extension of scalars preserves powers of submodules of an algebra. -/
 @[simp]
-theorem baseChange_pow (p : Submodule R B) (n : ℕ) :
+theorem baseChange_pow_tauCeti (p : Submodule R B) (n : ℕ) :
     (p ^ n).baseChange A = p.baseChange A ^ n := by
   conv_lhs => rw [← p.span_eq, span_pow, baseChange_span]
   rw [baseChange_eq_span, map_coe, span_pow]

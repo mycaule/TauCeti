@@ -66,7 +66,7 @@ theorem isIso_of_isFinite [IsReduced X] [IsIntegral Y] [IsNormalScheme Y] (f : X
   obtain ⟨y, hyV, hyU⟩ := hU.inter_open_nonempty V V.isOpen hVne
   obtain ⟨g, hgU, hyg⟩ := hV.exists_basicOpen_le (V := U) ⟨y, hyU⟩ hyV
   have : IsIso (f ∣_ Y.basicOpen g) :=
-    IsZariskiLocalAtTarget.restrict_of_le (isomorphisms Scheme) hfU hgU
+    IsZariskiLocalAtTarget.restrict_of_le_tauCeti (isomorphisms Scheme) hfU hgU
   have : IsIso (f.app (Y.basicOpen g)) :=
     (isIso_morphismRestrict_iff_isIso_app f (hV.basicOpen g)).mp ‹_›
   have : Nonempty (Y.basicOpen g) := ⟨⟨y, hyg⟩⟩

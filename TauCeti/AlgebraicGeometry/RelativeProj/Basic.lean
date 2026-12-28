@@ -150,12 +150,12 @@ induced by restriction of sections to basic opens. -/
 def relativeProjFunctor : X.AffineZariskiSite ⥤ Scheme.{u} where
   obj U := Proj (A.gradedSectionsGrading U.toOpens)
   map i := Proj.map _ (A.irrelevant_le_map_restrictGradedSections_toOpensFunctor i)
-  map_id U := (Proj.map_congr (by
+  map_id U := (Proj.map_congr_tauCeti (by
     rw [Subsingleton.elim ((toOpensFunctor X).map (𝟙 U)) (𝟙 _),
       CommMon.restrictGradedSectionsGradedHom_id]
     -- `(toOpensFunctor X).obj U` is `U.toOpens` by definition
     rfl) _ _).trans Proj.map_id
-  map_comp i j := (Proj.map_congr
+  map_comp i j := (Proj.map_congr_tauCeti
     (g := (A.restrictGradedSectionsGradedHom ((toOpensFunctor X).map i)).comp
       (A.restrictGradedSectionsGradedHom ((toOpensFunctor X).map j)))
     (by rw [Functor.map_comp, CommMon.restrictGradedSectionsGradedHom_comp]) _ _).trans

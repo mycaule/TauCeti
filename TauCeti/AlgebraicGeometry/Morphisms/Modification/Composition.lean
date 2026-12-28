@@ -69,7 +69,7 @@ theorem exists_isIso_morphismRestrict_preimage_le (hf : IsModification f)
     rw [← image_morphismRestrict_preimage, Scheme.Hom.preimage_image_eq,
       Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
   refine ⟨W, hW, hpre ▸ inf_le_right, ?_⟩
-  exact IsZariskiLocalAtTarget.restrict_of_le (isomorphisms Scheme) hiso hWU
+  exact IsZariskiLocalAtTarget.restrict_of_le_tauCeti (isomorphisms Scheme) hiso hWU
 
 /-- The composite of two modifications is a modification. -/
 instance comp (f : X ⟶ Y) (g : Y ⟶ Z) [hf : IsModification f] [hg : IsModification g] :
@@ -78,7 +78,7 @@ instance comp (f : X ⟶ Y) (g : Y ⟶ Z) [hf : IsModification f] [hg : IsModifi
     obtain ⟨V, hV, _, hfV⟩ := hf.exists_isIso_morphismRestrict
     obtain ⟨W, hW, hWV, hgW⟩ := hg.exists_isIso_morphismRestrict_preimage_le hV
     have hfW : IsIso (f ∣_ g ⁻¹ᵁ W) :=
-      IsZariskiLocalAtTarget.restrict_of_le (isomorphisms Scheme) hfV hWV
+      IsZariskiLocalAtTarget.restrict_of_le_tauCeti (isomorphisms Scheme) hfV hWV
     refine ⟨W, hW, ?_, ?_⟩
     · simpa only [Scheme.Hom.comp_preimage] using hf.dense_preimage (hg.dense_preimage hW)
     · rw [morphismRestrict_comp]

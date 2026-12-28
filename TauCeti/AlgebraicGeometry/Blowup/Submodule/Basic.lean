@@ -139,7 +139,7 @@ theorem toSpec_preimage_basicOpen (h : C) :
   have e := Scheme.Hom.comp_preimage (Proj.toSpecZero (gradedRing C F))
     (Spec.map (CommRingCat.ofHom (algebraMap C (gradedRing C F 0)))) (PrimeSpectrum.basicOpen h)
   rwa [SpecMap_preimage_basicOpen, CommRingCat.ofHom_apply,
-    Proj.toSpecZero_preimage_basicOpen, ← toSpec_def] at e
+    Proj.toSpecZero_preimage_basicOpen_tauCeti, ← toSpec_def] at e
 
 /-- **The standard opens `D₊(f T)` cover the blowup.** -/
 theorem iSup_basicOpen_eq_top :
@@ -337,7 +337,7 @@ private theorem bijective_awayMap_algebraMap_away {h : C}
     Localization.awayMap_surjective_iff.mpr fun z ↦ ?_⟩
   · -- If `c/1 = 0` in the chart, then `(a T)ᵏ c = 0` in `R(J)`, so `hᴺᵏ c` maps to `0` in `B`.
     have hc' := congrArg HomogeneousLocalization.val hc
-    rw [val_algebraMap, val_zero, IsScalarTower.algebraMap_apply C
+    rw [val_algebraMap_tauCeti, val_zero, IsScalarTower.algebraMap_apply C
       (coeffSubalgebra fun n ↦ Submodule.span C F ^ n)
       (Localization.Away (monomialDegreeOneOfMemSpan C ha)),
       IsLocalization.map_eq_zero_iff (Submonoid.powers (monomialDegreeOneOfMemSpan C ha))] at hc'
@@ -367,7 +367,7 @@ private theorem bijective_awayMap_algebraMap_away {h : C}
       congr 1
       simp only [map_pow]
       ring
-    simp only [val_mul, val_pow, val_algebraMap, IsScalarTower.algebraMap_apply C
+    simp only [val_mul, val_pow, val_algebraMap_tauCeti, IsScalarTower.algebraMap_apply C
       (coeffSubalgebra fun n ↦ Submodule.span C F ^ n)
       (Localization.Away (monomialDegreeOneOfMemSpan C ha))]
     rw [Away.val_mk, Localization.mk_eq_mk', ← map_pow,
@@ -402,7 +402,7 @@ private theorem isIso_toSpec_restrict_of_le_basicOpen (hF : Ideal.span F = ⊤) 
       (isIso_SpecMap_iff.mpr (bijective_awayMap_algebraMap_away hb ha))
   have hchartW : IsIso ((chart ha ≫ toSpec C F) ∣_ W) := by
     rw [hιg]
-    exact (MorphismProperty.isomorphisms.iff _).mp (IsZariskiLocalAtTarget.restrict_of_le
+    exact (MorphismProperty.isomorphisms.iff _).mp (IsZariskiLocalAtTarget.restrict_of_le_tauCeti
       (MorphismProperty.isomorphisms Scheme) ((MorphismProperty.isomorphisms.iff _).mpr hchart) hW)
   -- Over `W`, the blowup lies in the chart, so the blowup is the chart up to an isomorphism.
   have hle : toSpec C F ⁻¹ᵁ W ≤ (chart ha).opensRange := by
@@ -442,7 +442,7 @@ theorem isIso_toSpec_restrict (hF : Ideal.span F = ⊤) {U : (Spec (.of C)).Open
   -- bijective.
   have hφ : IsIso
       (Spec.map (CommRingCat.ofHom (algebraMap C B)) ∣_ PrimeSpectrum.basicOpen h.1) :=
-    (MorphismProperty.isomorphisms.iff _).mp (IsZariskiLocalAtTarget.restrict_of_le _
+    (MorphismProperty.isomorphisms.iff _).mp (IsZariskiLocalAtTarget.restrict_of_le_tauCeti _
       ((MorphismProperty.isomorphisms.iff _).mpr hU) h.2)
   have hb := isIso_SpecMap_iff.mp (((MorphismProperty.isomorphisms Scheme).arrow_mk_iso_iff
     (SpecMapRestrictBasicOpenIso (CommRingCat.ofHom (algebraMap C B)) h.1)).mp hφ)

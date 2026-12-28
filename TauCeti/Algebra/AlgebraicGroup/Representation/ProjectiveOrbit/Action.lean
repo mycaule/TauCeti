@@ -153,7 +153,7 @@ theorem projectiveOrbitTranslation_hom_toSpec (m : M) (hm : Module.IsUnimodular 
       projectiveOrbitToSpec (H := H) m hm := by
   rw [projectiveOrbitToSpec_def, projectiveOrbitTranslation_hom_ι_assoc]
   rw [projectivePointTranslation_hom, SymmetricAlgebra.projToSpec_def,
-    Proj.map_toSpecZero_assoc]
+    Proj.map_toSpecZero_tauCeti_assoc]
   -- The degree-zero coordinate map fixes the scalars defining the base morphism.
   congr 1
   rw [← Spec.map_comp]

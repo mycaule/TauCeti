@@ -234,7 +234,7 @@ theorem val_map {ι A B σ τ : Type*} [AddCommMonoid ι] [DecidableEq ι]
 
 /-- The degree-zero coefficient map sends `a` to the ordinary fraction `a/1`. -/
 @[simp]
-theorem val_fromZeroRingHom {ι A σ : Type*} [AddCommMonoid ι] [DecidableEq ι]
+theorem val_fromZeroRingHom_tauCeti {ι A σ : Type*} [AddCommMonoid ι] [DecidableEq ι]
     [CommRing A] [SetLike σ A] [AddSubgroupClass σ A] (𝒜 : ι → σ)
     [GradedRing 𝒜] (P : Submonoid A) (a : 𝒜 0) :
     (fromZeroRingHom 𝒜 P a).val = algebraMap A (Localization P) a :=
@@ -251,7 +251,7 @@ instance algebra : Algebra R (HomogeneousLocalization 𝒜 P) where
   smul_def' r z := by
     apply val_injective P
     simp only [val_smul, Algebra.smul_def, val_mul, RingHom.comp_apply,
-      val_fromZeroRingHom, SetLike.GradeZero.coe_algebraMap]
+      val_fromZeroRingHom_tauCeti, SetLike.GradeZero.coe_algebraMap]
     rw [← IsScalarTower.algebraMap_apply R A (Localization P)]
 
 /-- The coefficient map is the composite through the degree-zero part. -/
@@ -261,10 +261,10 @@ theorem algebraMap_eq_comp :
 
 /-- Forgetting homogeneity respects coefficients. -/
 @[simp]
-theorem val_algebraMap (r : R) :
+theorem val_algebraMap_tauCeti (r : R) :
     (algebraMap R (HomogeneousLocalization 𝒜 P) r).val =
       algebraMap R (Localization P) r := by
-  rw [algebraMap_eq_comp, RingHom.comp_apply, val_fromZeroRingHom]
+  rw [algebraMap_eq_comp, RingHom.comp_apply, val_fromZeroRingHom_tauCeti]
   simp only [SetLike.GradeZero.coe_algebraMap,
     ← IsScalarTower.algebraMap_apply R A (Localization P)]
 
@@ -274,7 +274,7 @@ instance isScalarTower :
   IsScalarTower.of_algebraMap_eq' (R := R) (S := HomogeneousLocalization 𝒜 P)
     (A := Localization P) (by
     ext r
-    exact (val_algebraMap 𝒜 P r).symm)
+    exact (val_algebraMap_tauCeti 𝒜 P r).symm)
 
 variable {𝒜}
 

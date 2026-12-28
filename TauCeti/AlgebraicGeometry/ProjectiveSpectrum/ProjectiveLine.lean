@@ -759,7 +759,7 @@ theorem val_map_baseRingToGlobalSections (r : R) (U : (projectiveLine R).Opens) 
       [Algebra R L] [IsScalarTower R (_root_.SymmetricAlgebra R (Fin 2 → R)) L] :
       algebraMap R L r = algebraMap _ L (algebraMap R (_root_.SymmetricAlgebra R (Fin 2 → R)) r) :=
     IsScalarTower.algebraMap_apply _ _ _ r
-  rw [HomogeneousLocalization.val_algebraMap, hR, hR]
+  rw [HomogeneousLocalization.val_algebraMap_tauCeti, hR, hR]
   exact IsLocalization.map_eq _ _
 
 /-! ### Smoothness -/

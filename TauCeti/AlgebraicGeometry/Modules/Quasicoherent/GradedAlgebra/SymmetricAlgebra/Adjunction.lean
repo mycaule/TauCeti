@@ -107,7 +107,7 @@ private lemma sectionsLift_restrict (φ : F ⟶ A.X 1) {U V : X.Opens} (f : V �
           (PresheafOfModulesOfCommRing.map (R := X.presheaf) F.val f.op))) =
       (A.restrictGradedSections f).comp (sectionsLift φ U : SymmetricAlgebra Γ(X, U)
         (PresheafOfModulesOfCommRing.obj (R := X.presheaf) F.val (op U)) →+* _) := by
-  refine SymmetricAlgebra.ringHom_ext (RingHom.ext fun r ↦ ?_) fun m ↦ ?_
+  refine SymmetricAlgebra.ringHom_ext_tauCeti (RingHom.ext fun r ↦ ?_) fun m ↦ ?_
   · simp
   · simp only [RingHom.comp_apply, SymmetricAlgebra.mapₛₗ_ι]
     -- The restricted generator lives in the sections over `V` written through the semilinear

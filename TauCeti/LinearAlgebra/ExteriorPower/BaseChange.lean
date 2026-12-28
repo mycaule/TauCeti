@@ -40,7 +40,7 @@ theorem ExteriorAlgebra.baseChangeEquiv_symm_map_exteriorPower (n : ℕ) :
       (⋀[R]^n M).baseChange A := by
   simp only [ExteriorAlgebra.exteriorPower]
   rw [← AlgEquiv.toLinearEquiv_toLinearMap, ← AlgEquiv.toAlgHom_toLinearMap,
-    Submodule.map_pow, Submodule.baseChange_pow]
+    Submodule.map_pow, Submodule.baseChange_pow_tauCeti]
   simp only [AlgEquiv.toAlgHom_toLinearMap, AlgEquiv.toLinearEquiv_toLinearMap]
   congr 1
   rw [← LinearMap.range_comp]

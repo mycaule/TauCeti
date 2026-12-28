@@ -23,7 +23,7 @@ global functions of the base change.
 
 ## Main results
 
-* `AlgebraicGeometry.IsZariskiLocalAtTarget.restrict_of_le`: a property local on the target
+* `AlgebraicGeometry.IsZariskiLocalAtTarget.restrict_of_le_tauCeti`: a property local on the target
   passes from `f ∣_ U` to `f ∣_ V` when `V ≤ U`.
 * `AlgebraicGeometry.Scheme.Hom.isIso_morphismRestrict_of_le_opensRange`: an open immersion
   restricts to an isomorphism over every open contained in its range.
@@ -54,7 +54,7 @@ variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
 /-- A property local on the target passes from the restriction over `U` to the restriction
 over every open `V ≤ U`. -/
-theorem IsZariskiLocalAtTarget.restrict_of_le (P : MorphismProperty Scheme.{u})
+theorem IsZariskiLocalAtTarget.restrict_of_le_tauCeti (P : MorphismProperty Scheme.{u})
     [IsZariskiLocalAtTarget P] {f : X ⟶ Y} {U V : Y.Opens} (h : P (f ∣_ U)) (hVU : V ≤ U) :
     P (f ∣_ V) := by
   have himage : U.ι ''ᵁ (U.ι ⁻¹ᵁ V) = V := by

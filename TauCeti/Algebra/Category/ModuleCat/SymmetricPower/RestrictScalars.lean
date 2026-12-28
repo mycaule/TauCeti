@@ -61,7 +61,7 @@ def restrictScalarsSymmetricPowerComparison (n : ℕ) :
         (SymmetricAlgebra.map S ((ModuleCat.restrictScalars f).map φ).hom : _ →+* _) =
         (SymmetricAlgebra.map R φ.hom : _ →+* _).comp
           (SymmetricAlgebra.mapₛₗ ((ModuleCat.semilinearMapAddEquiv f _ M).symm (𝟙 _))) :=
-      SymmetricAlgebra.ringHom_ext (by ext r; simp) fun m ↦ by
+      SymmetricAlgebra.ringHom_ext_tauCeti (by ext r; simp) fun m ↦ by
         -- Restriction of scalars gives `M` and `N` second module structures with the same
         -- carriers, so `simp` cannot match the generator formulas; apply them explicitly.
         rw [RingHom.comp_apply, RingHom.comp_apply, RingHom.coe_coe,

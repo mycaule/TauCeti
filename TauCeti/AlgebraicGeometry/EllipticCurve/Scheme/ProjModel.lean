@@ -299,7 +299,7 @@ theorem projModelVariableChangeIso_mul (C' : VariableChange R) :
 @[reassoc (attr := simp)]
 theorem projModelVariableChangeIso_hom_projModelOver :
     (W.projModelVariableChangeIso C).hom ≫ W.projModelOver = (C • W).projModelOver := by
-  rw [projModelVariableChangeIso, Proj.mapIso_hom, projModelOver, Proj.map_toSpecZero_assoc,
+  rw [projModelVariableChangeIso, Proj.mapIso_hom, projModelOver, Proj.map_toSpecZero_tauCeti_assoc,
     projModelOver, ← Spec.map_comp]
   congr 2
   ext r

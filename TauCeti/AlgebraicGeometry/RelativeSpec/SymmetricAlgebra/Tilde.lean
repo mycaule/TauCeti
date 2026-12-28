@@ -312,7 +312,7 @@ private lemma homMk_toSpecLeft_comp_ofSpec :
 private lemma toSpecRingHom_comp_ofSpecLeft_appTop :
     toSpecRingHom M ≫ (ofSpecLeft M).appTop = (Scheme.ΓSpecIso _).inv := by
   ext : 1
-  refine SymmetricAlgebra.ringHom_ext ?_ fun m ↦ ?_
+  refine SymmetricAlgebra.ringHom_ext_tauCeti ?_ fun m ↦ ?_
   · -- On scalars both maps are `R ⟶ Γ(Spec R, ⊤) ⟶ Γ(Spec (Sym_R M), ⊤)`, since `ofSpec` lies over
     -- `Spec R`.
     have h : CommRingCat.ofHom (algebraMap R (SymmetricAlgebra R M)) ≫ toSpecRingHom M ≫

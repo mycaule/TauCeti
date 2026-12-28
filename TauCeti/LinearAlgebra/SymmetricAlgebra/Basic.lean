@@ -24,7 +24,7 @@ generates the whole algebra. An algebra morphism whose range contains this eleme
 surjective, a criterion used for coordinate morphisms of additive root subgroups.
 
 A ring homomorphism out of a symmetric algebra is determined by its values on scalars and on
-generators (`SymmetricAlgebra.ringHom_ext`), even when its target is nonassociative, and an
+generators (`SymmetricAlgebra.ringHom_ext_tauCeti`), even when its target is nonassociative, and an
 algebra homomorphism into a possibly noncommutative algebra is determined by its restriction to
 generators (`SymmetricAlgebra.hom_ext`). The `ext` tactic reduces equality to agreement on scalars
 and generators for ring homomorphisms and on generators alone for algebra homomorphisms. A linear
@@ -66,7 +66,7 @@ theorem adjoin_range_ι_comp_eq_top_of_span_eq_top {ι : Type*} (x : ι → M)
 /-- A ring homomorphism out of a symmetric algebra is determined by its values on scalars and on
 generators. See note [partially-applied ext lemmas]. -/
 @[ext high]
-theorem ringHom_ext {A : Type*} [NonAssocSemiring A] {F G : SymmetricAlgebra R M →+* A}
+theorem ringHom_ext_tauCeti {A : Type*} [NonAssocSemiring A] {F G : SymmetricAlgebra R M →+* A}
     (h₁ : F.comp (algebraMap R _) = G.comp (algebraMap R _))
     (h₂ : ∀ m, F (ι R M m) = G (ι R M m)) : F = G := by
   refine RingHom.ext fun x ↦ ?_
@@ -81,7 +81,7 @@ agree if they agree on generators. See note [partially-applied ext lemmas]. -/
 @[ext 1100]
 theorem hom_ext {A : Type*} [Semiring A] [Algebra R A] {F G : SymmetricAlgebra R M →ₐ[R] A}
     (h : F.toLinearMap.comp (ι R M) = G.toLinearMap.comp (ι R M)) : F = G :=
-  AlgHom.toRingHom_injective <| ringHom_ext (by ext; simp) fun m ↦ LinearMap.congr_fun h m
+  AlgHom.toRingHom_injective <| ringHom_ext_tauCeti (by ext; simp) fun m ↦ LinearMap.congr_fun h m
 
 /-- The inverse of `SymmetricAlgebra.lift` restricts an algebra morphism to the generators: it
 sends `H` to the linear map `x ↦ H (ι x)`. -/

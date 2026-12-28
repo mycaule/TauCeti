@@ -78,7 +78,7 @@ theorem coe_symmetricPowerEquiv_tmul (h : IsBaseChange A f) (n : ℕ)
   have he : (SymmetricAlgebra.map A h.equiv.toLinearMap : _ →+* _).comp
       ((scalarTensorBialgEquiv (k := R) (K := A)).toAlgEquiv.toRingHom.comp
         Algebra.TensorProduct.includeRight.toRingHom) = SymmetricAlgebra.mapₛₗ f' := by
-    apply SymmetricAlgebra.ringHom_ext
+    apply SymmetricAlgebra.ringHom_ext_tauCeti
     · ext r
       calc
         _ = SymmetricAlgebra.map A h.equiv.toLinearMap

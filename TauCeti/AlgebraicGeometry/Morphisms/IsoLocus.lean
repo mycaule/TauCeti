@@ -86,7 +86,7 @@ instance isIso_morphismRestrict_isoLocus (f : X ⟶ Y) : IsIso (f ∣_ f.isoLocu
 
 /-- An open lies in the iso locus of `f` exactly when `f` is an isomorphism over it. -/
 theorem le_isoLocus_iff (f : X ⟶ Y) {U : Y.Opens} : U ≤ f.isoLocus ↔ IsIso (f ∣_ U) :=
-  ⟨fun h ↦ IsZariskiLocalAtTarget.restrict_of_le (MorphismProperty.isomorphisms Scheme)
+  ⟨fun h ↦ IsZariskiLocalAtTarget.restrict_of_le_tauCeti (MorphismProperty.isomorphisms Scheme)
       (inferInstanceAs (IsIso (f ∣_ f.isoLocus))) h,
     fun h ↦ le_iSup_of_le ⟨U, h⟩ le_rfl⟩
 

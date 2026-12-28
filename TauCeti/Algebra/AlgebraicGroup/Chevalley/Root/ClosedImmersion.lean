@@ -111,7 +111,7 @@ private theorem coordinateMap_surjective_reflection (i : Fin t.rank) (γ : Fin t
   -- Read the universal point as a function, avoiding two different integer algebra instances.
   have hq0 : ∀ a : A, q0.ofConv a = a := by
     have hring : q0.ofConv.toRingHom = RingHom.id A := by
-      apply SymmetricAlgebra.ringHom_ext (Subsingleton.elim _ _)
+      apply SymmetricAlgebra.ringHom_ext_tauCeti (Subsingleton.elim _ _)
       intro m
       have hm : SymmetricAlgebra.ι ℤ ℤ m = m • z := by
         simpa only [smul_eq_mul, mul_one] using (SymmetricAlgebra.ι ℤ ℤ).map_smul m (1 : ℤ)

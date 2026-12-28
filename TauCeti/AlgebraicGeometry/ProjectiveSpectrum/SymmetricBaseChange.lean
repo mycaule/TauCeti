@@ -86,7 +86,7 @@ theorem symmetricAlgebraScalarTensorIso_hom_toSpecZero :
       toSpecZero (homogeneousSubmodule S (S ⊗[R] M)) ≫
         Spec.map (CommRingCat.ofHom
           scalarTensorGradedAlgHom.toGradedRingHom.gradedZeroRingHom) := by
-  rw [symmetricAlgebraScalarTensorIso_hom, map_toSpecZero]
+  rw [symmetricAlgebraScalarTensorIso_hom, map_toSpecZero_tauCeti]
 
 /-- The scalar-extended symmetric-algebra presentation identifies projective space with
 its scheme fiber product after arbitrary extension of coefficients. -/

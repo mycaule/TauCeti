@@ -131,7 +131,7 @@ private theorem hasResolution_pow_two_mul [IsDomain R] [IsDiscreteValuationRing 
     have hf' : IsIso (f' ∣_ b ⁻¹ᵁ (⨆ i, PrimeSpectrum.basicOpen (coord (π ^ 2 * a) i) :
         (Spec (.of (NodeAlgebra R (π ^ 2 * a)))).Opens)) := by
       refine (MorphismProperty.isomorphisms.iff _).mp
-        (IsZariskiLocalAtTarget.restrict_of_le (MorphismProperty.isomorphisms Scheme)
+        (IsZariskiLocalAtTarget.restrict_of_le_tauCeti (MorphismProperty.isomorphisms Scheme)
           ((MorphismProperty.isomorphisms.iff _).mpr hiso) ?_)
       intro x hx
       obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp hx

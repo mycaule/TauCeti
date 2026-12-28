@@ -298,7 +298,7 @@ private lemma symmetricToOpen_map (n : ℕ) {M N : ModuleCat.{u} R} (φ : M ⟶ 
       (SymmetricAlgebra.mapₛₗ (symmetricToOpenSemilinear M U)) =
       (SymmetricAlgebra.mapₛₗ (symmetricToOpenSemilinear N U)).comp
         (SymmetricAlgebra.map R φ.hom : _ →+* _) := by
-    apply SymmetricAlgebra.ringHom_ext
+    apply SymmetricAlgebra.ringHom_ext_tauCeti
     · ext r
       simp only [RingHom.comp_apply, RingHom.coe_coe, AlgHom.commutes,
         SymmetricAlgebra.mapₛₗ_algebraMap]

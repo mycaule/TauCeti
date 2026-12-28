@@ -75,7 +75,7 @@ theorem toSpecZero_reesAlgebra_preimage_basicOpen (a : R) :
   have h := Scheme.Hom.comp_preimage (Proj.toSpecZero (grade I))
     (Spec.map (gradeZeroEquiv I).toCommRingCatIso.hom) (PrimeSpectrum.basicOpen a)
   rwa [SpecMap_preimage_basicOpen, RingEquiv.toCommRingCatIso_hom, CommRingCat.ofHom_apply,
-    Proj.toSpecZero_preimage_basicOpen] at h
+    Proj.toSpecZero_preimage_basicOpen_tauCeti] at h
 
 /-- Over `D(a)`, the blowup lies inside the chart of `a`: the inverse image of `D(a)` in
 `Proj R[It]` is contained in the standard open `D₊(a t)`. -/
@@ -136,7 +136,7 @@ private theorem isIso_morphismRestrict_of_le_basicOpen (ha : a ∈ I) {W : (Spec
       Subtype.val_injective
   -- Hence also over `W ⊆ D(a)`.
   have hgW : IsIso (g ∣_ W) := (MorphismProperty.isomorphisms.iff _).mp
-    (IsZariskiLocalAtTarget.restrict_of_le (MorphismProperty.isomorphisms Scheme)
+    (IsZariskiLocalAtTarget.restrict_of_le_tauCeti (MorphismProperty.isomorphisms Scheme)
       ((MorphismProperty.isomorphisms.iff _).mpr inferInstance) hW)
   -- Over `W`, the blowup lies in the chart of `a`, so `g ∣_ W` is `f ∣_ W` up to an isomorphism.
   have hle : f ⁻¹ᵁ W ≤ (affineBlowupι (Localization.Away a) ha).opensRange := by

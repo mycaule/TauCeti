@@ -108,7 +108,8 @@ theorem map_toSpecCoeff {B : Type u} [CommRing B] [Algebra R B] {ℬ : ℕ → S
     (hf : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒜).map f)
     (hR : ∀ r : R, f.gradedZeroRingHom (algebraMap R (𝒜 0) r) = algebraMap R (ℬ 0) r) :
     map f hf ≫ toSpecCoeff 𝒜 = toSpecCoeff ℬ := by
-  rw [toSpecCoeff, map_toSpecZero_assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, toSpecCoeff]
+  rw [toSpecCoeff, map_toSpecZero_tauCeti_assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
+    toSpecCoeff]
   congr 3
   exact RingHom.ext hR
 
@@ -152,7 +153,7 @@ theorem baseChangeProjection_toSpecCoeff :
     baseChangeProjection 𝒜 S ≫ toSpecCoeff 𝒜 =
       toSpecCoeff (fun n ↦ (𝒜 n).baseChange S) ≫
         Spec.map (CommRingCat.ofHom (algebraMap R S)) := by
-  rw [baseChangeProjection, toSpecCoeff, map_toSpecZero_assoc, toSpecCoeff]
+  rw [baseChangeProjection, toSpecCoeff, map_toSpecZero_tauCeti_assoc, toSpecCoeff]
   simp only [Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
   congr 1
   apply congrArg Spec.map
@@ -286,7 +287,7 @@ theorem isPullback_map_of_isBaseChange :
   have hgf := baseChangeLiftInv_baseChangeLift 𝒜 f hfR hf
   have hmap : map f (HomogeneousIdeal.irrelevant_le_map_of_isBaseChange 𝒜 f hfR hf) =
       (mapIso _ _ hfg hgf).hom ≫ baseChangeProjection 𝒜 S := by
-    rw [map_congr (baseChangeLift_comp_baseChangeMap 𝒜 f hfR).symm _
+    rw [map_congr_tauCeti (baseChangeLift_comp_baseChangeMap 𝒜 f hfR).symm _
       (HomogeneousIdeal.irrelevant_le_map_comp
         (HomogeneousIdeal.irrelevant_le_map_baseChangeMap S 𝒜)
         (HomogeneousIdeal.irrelevant_le_map_of_surjective _ hfg.surjective)),

@@ -25,7 +25,7 @@ on its source is Mathlib's `GradedAlgebra.baseChange`.
 The image computation follows the image-of-powers argument in
 `ExteriorAlgebra.baseChangeEquiv_symm_map_exteriorPower`, and the tensor-product comparison
 follows `TauCeti.exteriorPower.equivBaseChange`, using
-`Submodule.baseChange_map` and `Submodule.baseChange_pow` over commutative semirings.
+`Submodule.baseChange_map` and `Submodule.baseChange_pow_tauCeti` over commutative semirings.
 
 ## Main declarations
 
@@ -57,13 +57,13 @@ variable {R S M : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
 
 /-- The image of the scalar-extended degree-`n` piece is exactly the degree-`n` piece of the
 symmetric algebra on the scalar-extended module. -/
--- Compare degrees before `Submodule.baseChange_pow` expands the source piece.
+-- Compare degrees before `Submodule.baseChange_pow_tauCeti` expands the source piece.
 @[simp↓]
 theorem map_scalarTensorBialgEquiv_baseChange_homogeneousSubmodule (n : ℕ) :
     ((homogeneousSubmodule R M n).baseChange S).map
         (scalarTensorBialgEquiv (k := R) (K := S)).toAlgEquiv.toLinearMap =
       homogeneousSubmodule S (S ⊗[R] M) n := by
-  simp only [homogeneousSubmodule, Submodule.baseChange_pow]
+  simp only [homogeneousSubmodule, Submodule.baseChange_pow_tauCeti]
   rw [← AlgEquiv.toLinearEquiv_toLinearMap, ← AlgEquiv.toAlgHom_toLinearMap,
     Submodule.map_pow]
   congr 1
@@ -301,7 +301,7 @@ variable {R S M : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S]
   [AddCommMonoid M] [Module R M]
 
 /-- The inverse comparison preserves and reflects homogeneous degree as well. -/
--- Compare degrees before `Submodule.baseChange_pow` expands the source piece.
+-- Compare degrees before `Submodule.baseChange_pow_tauCeti` expands the source piece.
 @[simp↓]
 theorem scalarTensorBialgEquiv_symm_mem_baseChange_iff {n : ℕ}
     (x : SymmetricAlgebra S (S ⊗[R] M)) :

@@ -210,7 +210,7 @@ theorem extendScalarsSymmetricPowerNatIso_id (n : ℕ) :
   have h : (SymmetricAlgebra.map R a).toRingHom.comp
       (e.toAlgEquiv.toRingHom.comp Algebra.TensorProduct.includeRight.toRingHom) =
         RingHom.id (SymmetricAlgebra R M) := by
-    apply SymmetricAlgebra.ringHom_ext
+    apply SymmetricAlgebra.ringHom_ext_tauCeti
     · ext r
       -- The ring-homomorphism composites have the same underlying algebra maps.
       change (SymmetricAlgebra.map R a)
