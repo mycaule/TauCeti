@@ -352,7 +352,7 @@ theorem isGroupExtension (hS : S.ShortExact) :
       ((abelianSheafToGrpSheaf J).map S.g) where
   injective U :=
     have := hS.mono_f
-    Sheaf.injective_app_of_mono S.f U
+    Sheaf.injective_app_of_mono_tauCeti S.f U
   range_eq_ker U := by
     have := hS.mono_f
     -- Taking sections over `U` is left exact.

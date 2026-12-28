@@ -410,7 +410,7 @@ first map is a monomorphism to an exact sequence `Γ_S(F₁) ⟶ Γ_S(F₂) ⟶ 
 theorem exact_map_supportedSectionsFunctor (hT : T.Exact) [Mono T.f] :
     (T.map (supportedSectionsFunctor S)).Exact := by
   have hinj (W : (Opens X)ᵒᵖ) : Function.Injective (T.f.hom.app W) :=
-    injective_app_of_mono T.f W
+    injective_app_of_mono_tauCeti T.f W
   have hlift {Z} (φ : Z ⟶ T.X₂.supportedSectionsSheaf S)
       (hφ : φ ≫ (supportedSectionsFunctor S).map T.g = 0) :
       (φ ≫ T.X₂.supportedSectionsι S) ≫ T.g = 0 := by
@@ -819,7 +819,8 @@ private lemma bijective_supportedSectionsFunctor_map_supportedSectionsι (hZS : 
       (((supportedSectionsFunctor Z).map (F.supportedSectionsι S)).hom.app (op W)) := by
   refine ⟨?_, fun t ↦ ?_⟩
   · -- `Γ_Z` preserves the monomorphism `Γ_S(F) ⟶ F`
-    exact injective_app_of_mono ((supportedSectionsFunctor Z).map (F.supportedSectionsι S)) _
+    exact injective_app_of_mono_tauCeti
+      ((supportedSectionsFunctor Z).map (F.supportedSectionsι S)) _
   -- the section `t` supported in `Z` is supported in `S`
   obtain ⟨y, rfl⟩ := (F.supportedHZeroEquiv Z W).surjective t
   have hS := (F.supportedHZeroEquiv S W (F.supportedHMap hZS W 0 y)).2

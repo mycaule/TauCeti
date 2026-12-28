@@ -26,7 +26,7 @@ applies.
 
 It also records that a monomorphism of sheaves with values in a concrete category whose forgetful
 functor preserves pullbacks is injective on the sections over every object
-(`CategoryTheory.Sheaf.injective_app_of_mono`).
+(`CategoryTheory.Sheaf.injective_app_of_mono_tauCeti`).
 -/
 
 public section
@@ -65,7 +65,7 @@ variable {D : Type*} [Category D] {J : GrothendieckTopology D}
 
 /-- A monomorphism of sheaves of a concrete category, whose forgetful functor preserves pullbacks,
 is injective on sections over every object. -/
-theorem injective_app_of_mono (f : F ⟶ G) [Mono f] (W : Dᵒᵖ) :
+theorem injective_app_of_mono_tauCeti (f : F ⟶ G) [Mono f] (W : Dᵒᵖ) :
     Function.Injective (f.hom.app W) := by
   have : Mono f.hom := (sheafToPresheaf J C).map_mono f
   have : Mono (f.hom.app W) := inferInstance
