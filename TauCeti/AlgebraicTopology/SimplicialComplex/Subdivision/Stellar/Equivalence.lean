@@ -152,7 +152,7 @@ theorem stellarEquivalent_stellarSubdivision (hσ : σ ∈ K) (hv : ({v} : Finse
 
 /-- Stellar equivalence is an equivalence relation. -/
 theorem equivalence_stellarEquivalent : Equivalence (StellarEquivalent (ι := ι)) :=
-  Relation.EqvGen.is_equivalence _
+  Relation.EqvGen.equivalence _
 
 namespace StellarEquivalent
 
